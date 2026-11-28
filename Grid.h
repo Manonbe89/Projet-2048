@@ -17,6 +17,7 @@ class Grid {
     int tab(int i) const;
     void changeTab();
     void mergeTiles(int i, int other, char parametre);
+    void randTile();
 };
 
 #endif

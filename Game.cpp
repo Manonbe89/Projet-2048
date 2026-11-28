@@ -12,12 +12,13 @@ bool Game::state()
 
 void Game::startGame()
 {
-    //while(state_ == 0){
-        displayGrid();
+    srand(time(0));
+    displayGrid();
+    while(state_ == 0){
         grid_.changeTab();
         std::cout << "after" << std::endl;
         displayGrid();
-    //}
+    }
 }
 
 void Game::displayGrid() const{

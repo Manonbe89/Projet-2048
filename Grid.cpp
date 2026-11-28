@@ -3,16 +3,8 @@
 
 Grid::Grid()
 :tab_(16, Tile(0)), number_case_(16) {
-    srand(time(0));
-    for (int i = 0; i < 2; i++){
-        int rand_pos = rand() %16;
-        int rand_num = rand() %4 + 2;
-        while(rand_num != 2 && rand_num != 4){
-            rand_num = rand() %4 + 2;
-        }
-        Tile tile(rand_num);
-        tab_[rand_pos] = tile;
-    }
+    randTile();
+    randTile();
 }
 
 int Grid::numberCase() const
@@ -83,28 +75,59 @@ void Grid::changeTab()
                     }
             }
         }
+        randTile();
     }  
 }
 
 void Grid::mergeTiles(int i, int other, char parametre)
 {
     Tile tile0(0);
-        if (tab_[i - other].Value() == 0){
-                            tab_[i - other] = tab_[i]; 
-                            tab_[i] = tile0;
-        }
-        else if (tab_[i - other].Value() == tab_[i].Value()){
-                            tab_[i - other] = tab_[i].Value()*2;
-                            tab_[i] = tile0;
-        }
-        else {
-            if(parametre == 'v'){
-                tab_[i - other - 4] = tab_[i].Value();
+    if (tab_[i - other].Value() == 0){
+        tab_[i - other] = tab_[i]; 
+        tab_[i] = tile0;
+    }
+    else{
+        bool state = 0;
+        for(int j = 0; j < i; j+=4){
+            if(tab_[i - 4 - j].Value() == tab_[i].Value() && state == 0){
+                tab_[i - 4 - j] = tab_[i].Value()*2;
                 tab_[i] = tile0;
+                state = 1;
+
             }
-            else if(parametre == 'h'){
-                tab_[i - other - 1] = tab_[i].Value();
+            else if(tab_[i - 4 - j].Value() != 0)
+                state = 1;
+        }
+    }
+    bool state1 = 0;
+    for(int j = 0; j < i; j+=4){
+        if(parametre == 'v' && state1 == 0){
+            if (tab_[i - other + 4 + j].Value() == 0 && tab_[i - other + 4 + j].Value() != tab_[i].Value()){
+                tab_[i - other + 4 + j] = tab_[i].Value();
                 tab_[i] = tile0;
+                state1 = 1;
             }
         }
+        else if(parametre == 'h'){
+            if (tab_[i - other - 1 + j].Value() != tab_[i].Value()){
+                tab_[i - other - 1 + j] = tab_[i].Value();
+                tab_[i] = tile0;
+                state1 = 1;
+            }
+        }
+    }
+}
+
+void Grid::randTile()
+{
+    int rand_pos = rand() %16;
+    while (tab_[rand_pos].Value() != 0){
+        rand_pos = rand() %16;
+    }
+    int rand_num = rand() %4 + 2;
+    while(rand_num != 2 && rand_num != 4){
+        rand_num = rand() %4 + 2;
+    }
+    Tile tile(rand_num);
+    tab_[rand_pos] = tile;
 }
